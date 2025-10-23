@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de GEMELACOS</title>
+    <style>
+        /* CSS: ESTILO */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            margin-bottom: 20px;
+            width: 80%;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            text-align: center;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #resultado {
+            margin-top: 30px;
+            padding: 15px;
+            border: 1px dashed #007bff;
+            border-radius: 5px;
+            min-height: 30px;
+            font-weight: bold;
+            color: #333;
+            background-color: #e9f5ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Introducir Nombre de GEMELACOS</h1>
+        
+        <input type="text" id="nombreInput" placeholder="Escribe un nombre aquí...">
+        <button onclick="analizarNombre()">Haz Click</button>
+
+        <div id="resultado">
+            RESULTADO.
+        </div>
+    </div>
+
+    <script>
+        // JAVASCRIPT: LÓGICA (Equivalente al switch de C#)
+        function analizarNombre() {
+            // 1. Obtener el valor del input y normalizarlo (para ignorar mayúsculas/minúsculas)
+            let nombre = document.getElementById("nombreInput").value.trim();
+            let nombreNormalizado = nombre.charAt(0).toUpperCase() + nombre.slice(1).toLowerCase(); // Solo la primera en mayúscula
+
+            let resultadoMensaje;
+
+            // 2. Ejecutar la lógica de comparación
+            switch (nombreNormalizado) {
+                case "Luisda":
+                case "Marco":
+                case "Seva":
+                case "Aaron":
+                    resultadoMensaje = "No pija";
+                    break;
+
+                case "Fernando":
+                case "Juan":
+                case "Jorge":
+                case "Ruben":
+                case "Saul":
+                    resultadoMensaje = "Pija";
+                    break;
+                
+                case "Teolk":
+                    resultadoMensaje = "Es to feo";
+                    break;
+                
+                case "Luis":
+                    resultadoMensaje = "Que vas a pijar tu pipa";
+                    break;
+
+                case "Alex":
+                    resultadoMensaje = "Si pijas (Poli)";
+                    break;
+
+                case "Cesar":
+                    resultadoMensaje = "Si pijas, en Perú";
+                    break;
+                
+                case "Ivan":
+                    resultadoMensaje = "Llegara tu hora lil bro";
+                    break;
+
+                case "Andres":
+                case "Requena":
+                case "Alvaro":
+                    resultadoMensaje = "Pijas bro tranqui";
+                    break;
+
+                case "Asier":
+                    resultadoMensaje = "Prefiero no pijar";
+                    break;
+
+                default:
+                    resultadoMensaje = "Nombre no encontrado en la lista.";
+                    break;
+            }
+
+            // 3. Mostrar el resultado en el div
+            document.getElementById("resultado").textContent = nombre + ": " + resultadoMensaje;
+        }
+    </script>
+</body>
+</html>
